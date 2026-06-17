@@ -1,0 +1,79 @@
+# 🏥 Sistema de Gestión de Laboratorio - Hospital Distrital de Fiambalá
+
+Este proyecto consiste en el diseño inicial y la planificación de una plataforma web moderna para la digitalización y optimización del **Servicio de Laboratorio del Hospital de Fiambalá**, Catamarca (zona de influencia de la cabecera departamental de Tinogasta). 
+
+---
+
+## 🏢 1. Descripción de la Entidad y Relevamiento
+
+* **Nombre de la Institución:** Hospital Distrital de Fiambalá.
+* **Ubicación:** Fiambalá, Departamento Tinogasta, Catamarca.
+* **Sector Objetivo:** Servicio de Laboratorio de Análisis Clínicos.
+
+### 📝 Relevamiento de Necesidades Digitales
+A través de un diagnóstico del flujo de trabajo actual, se detectaron las siguientes problemáticas analógicas:
+1. **Registro Manual:** El ingreso de pacientes y sus órdenes de análisis se asienta en un cuaderno de actas físico.
+2. **Procesamiento Descentralizado:** Los resultados se transcriben en una computadora y se exportan de manera individual en archivos de Microsoft Word.
+3. **Falta de Trazabilidad:** Al no estar centralizado, el equipo no cuenta con un canal ágil para conocer si una muestra sigue en proceso o ya fue entregada.
+
+**Estructura Humana del Sector:** El sistema contempla roles para 1 Director del Hospital, 1 Encargada/Jefe del servicio de laboratorio y 3 empleadas técnicas.
+
+### 🎯 Objetivos del Sitio Web
+* **Base de Datos Digital:** Reemplazar el cuaderno de actas por un registro ordenado que optimice los tiempos de atención.
+* **Control de Estados:** Implementar etiquetas dinámicas para visualizar en tiempo real si un análisis está **"En Proceso"** o **"Entregado"**.
+* **Eficiencia Operativa:** Centralizar la información para eliminar la dependencia de archivos Word dispersos.
+
+---
+
+## 🖼️ 2. Boceto de la Interfaz (Diseño Visual)
+
+A continuación, se presenta el esquema visual y de distribución para la interfaz de la Single Page Application, enfocado en un entorno limpio, médico y altamente intuitivo para el personal:
+## 🔬 3. Análisis Técnico: Arquitectura SPA y PWA
+
+### ⚡ Single Page Application (SPA)
+La interfaz del laboratorio se estructurará bajo el concepto de SPA. Esto significa que la aplicación carga una sola página HTML y actualiza los datos dinámicamente mediante JavaScript a medida que las empleadas interactúan con el sistema.
+* **Beneficio local:** Evita las molestas recargas completas de pantalla al pasar del registro al estado de análisis, logrando la velocidad de respuesta que el personal necesita en horas pico de atención.
+
+### 📱 Progressive Web App (PWA)
+El sistema adoptará las bases de una PWA utilizando Service Workers para el almacenamiento en caché de los recursos esenciales.
+* **Beneficio local:** Ante microcortes o problemas de conectividad a internet en la región de Fiambalá, el sistema no se caerá. Las empleadas podrán seguir visualizando la pantalla y operando con los datos locales, garantizando que el servicio de salud no se detenga.
+
+---
+
+## 📝 4. Guía de Sintaxis Markdown y Stack Tecnológico
+
+Para demostrar el dominio técnico del lenguaje de marcado ligero Markdown, se detallan las tecnologías seleccionadas utilizando listas, tablas y bloques de código:
+
+### 🛠️ Stack Tecnológico Seleccionado (Lista Anidada)
+* **Frontend (Cliente):**
+    * *Framework:* React.js (para interfaces interactivas y modulares).
+    * *Diseño:* Tailwind CSS (para un maquetado limpio y adaptativo).
+* **Backend (Servidor y API):**
+    * *Entorno:* Node.js (procesamiento ágil y asíncrono).
+    * *Framework Web:* Express.js (gestión de rutas de consulta).
+* **Base de Datos:**
+    * *Motor:* PostgreSQL (base de datos relacional para asegurar el historial de los pacientes).
+
+### 📊 Modelado de Datos Críticos (Tabla)
+| Entidad / Tabla | Atributos Clave | Propósito en el Sistema |
+| :--- | :--- | :--- |
+| **Pacientes** | `id_paciente`, `nombre`, `dni` | Registro único de la persona atendida. |
+| **Protocolos** | `id_protocolo`, `id_paciente`, `fecha` | Relación de análisis por orden de llegada. |
+| **Estados** | `id_estado`, `descripcion` | Control operativo (`En Proceso` / `Entregado`). |
+
+### 💻 Ejemplo de Inicialización de Backend en Node.js (Bloque de Código)
+```javascript
+// Servidor inicial básico para el Laboratorio
+const express = require('express');
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+
+app.get('/api/v1/health', (req, res) => {
+  res.status(200).json({ status: "online", service: "Hospital Fiambalá Lab" });
+});
+
+app.listen(PORT, () => {
+  console.log(`🚀 Servidor corriendo en el puerto ${PORT}`);
+});
